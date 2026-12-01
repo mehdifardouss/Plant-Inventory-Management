@@ -15,9 +15,35 @@ const plantPrice = document.getElementById("plant-price");
 const plantImage = document.getElementById("plant-image");
 const btnCancel = document.getElementById("cancel-edit")
 const plantForm = document.getElementById("plant-form-element");
+const allPlant =document.getElementById("total-plants");
+const allPlantQuantity =document.getElementById("total-quantity");
+const totalValuee =document.getElementById("total-value");
+
+
 // const btnDelet = document.querySelectorAll(".btnDelet");
 // const btnModif =document.querySelectorAll(".btnModif");
 
+
+//-------------dashbordstate
+
+
+function updateDashboard() {
+    const plants = allplantes.plants;
+
+    const totalReferences = plants.length;
+
+    const totalStock = plants.reduce((total, plant) => {
+        return total + (plant.quantity);
+    }, 0);
+
+    const totalValue = plants.reduce((total, plant) => {
+        return total + ((plant.quantity) * (plant.price));
+    }, 0);
+
+    allPlant.textContent = totalReferences;
+    allPlantQuantity.textContent = totalStock;
+    totalValuee.textContent = totalValue + " DH";
+}
 //-------------------fetchdataplant
 
 
@@ -101,6 +127,7 @@ function displayPlantes(plants) {
     plants.forEach(p => {
         plantContainer.append(creatPlantCarte(p));
     });
+    updateDashboard();
 }
 
 //-----------------------------------------AddfRomform
@@ -130,16 +157,6 @@ btnCancel.addEventListener("click", () => {
 });
 
 //---------------------------------------------------Modifycard
-
-
-plantContainer.addEventListener("click", (event) => {
-    const btnModif = event.target.closest(".btnModif");
-
-    if (btnModif) {
-        const id = btnModif.dataset.id;
-        modifyPlant(id);
-    }
-});
 
 function modifyPlant(id) {
     const plantToModify = allplantes.plants.find(p => p.id == id);
@@ -171,6 +188,15 @@ function updatePlant() {
     plantToEdit = null;
 }
 
+plantContainer.addEventListener("click", (event) => {
+    const btnModif = event.target.closest(".btnModif");
+
+    if (btnModif) {
+        const id = btnModif.dataset.id;
+        modifyPlant(id);
+    }
+});
+
 plantForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -181,8 +207,14 @@ plantForm.addEventListener("submit", (event) => {
     }
 });
 
-//------------------------------------------------------------Deletcard
+//---------------------------------------------------------------Deletcard
 
+function deletPlan(id) {
+    allplantes.plants = allplantes.plants.filter(p => p.id !== id);
+    console.log(allplantes.plants);
+    displayPlantes(allplantes.plants);
+
+}
 
 plantContainer.addEventListener("click", (event) => {
     const btnDelet = event.target.closest(".btnDelet");
@@ -193,14 +225,8 @@ plantContainer.addEventListener("click", (event) => {
     }
 });
 
-function deletPlan(id) {
-    allplantes.plants = allplantes.plants.filter(p => p.id !== id);
-    console.log(allplantes.plants);
-    displayPlantes(allplantes.plants);
 
-}
-
-//--------------------------------------------------------------------formvalidation
+//-----------------------------------------------------------------------formvalidation
 
 
 
