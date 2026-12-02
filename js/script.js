@@ -1,10 +1,21 @@
 
 const url = "data/plants.json"
-let allplantes = [];
+let allplantes = returneData();
 let plantToEdit = null; 
 
-//----------dom
+//---localstorage
+function saveData(){
+localStorage.setItem("plants" , JSON.stringify(allplantes))
+}
+function returneData(){
+const lesPlantes = localStorage.getItem("plants")
+return JSON.parse(lesPlantes) || [] ;
+}
+//-------------------dom
 const plantContainer = document.getElementById("plants-container");
+
+
+//----------------------domform
 const plantName = document.getElementById("plant-name");
 const plantScientific = document.getElementById("plant-scientific");
 const plantCategory = document.getElementById("plant-category");
@@ -13,12 +24,27 @@ const plantWatering = document.getElementById("plant-watering");
 const plantQuantity = document.getElementById("plant-quantity");
 const plantPrice = document.getElementById("plant-price");
 const plantImage = document.getElementById("plant-image");
-const btnCancel = document.getElementById("cancel-edit")
+
+//-------------------------domformbtns
 const plantForm = document.getElementById("plant-form-element");
+const btnCancel = document.getElementById("cancel-edit")
+const btnEdit = document.getElementById("edit")
+const btnAjouterPlant = document.getElementById("submit-plant");
+
+//---------------------------------Domdashbordstat
 const allPlant =document.getElementById("total-plants");
 const allPlantQuantity =document.getElementById("total-quantity");
 const totalValuee =document.getElementById("total-value");
 
+//-------------------------------------------------domError
+const nomError = document.getElementById("nomerror");
+const nomSpecError = document.getElementById("nomspecerror");
+const categorieError = document.getElementById("categorieerror");
+const expositionError = document.getElementById("expositionerror");
+const arrosageError = document.getElementById("arrosageerror");
+const quantiteError = document.getElementById("quantiteeror");
+const prixError = document.getElementById("prixerror");
+const imgError = document.getElementById("imgerror");
 
 // const btnDelet = document.querySelectorAll(".btnDelet");
 // const btnModif =document.querySelectorAll(".btnModif");
@@ -82,6 +108,8 @@ function creatPlantCarte(plant) {
 
     const name = document.createElement("h3");
     name.textContent = `${plant.name}`;
+     const scientificName = document.createElement("p");
+    scientificName.textContent = `Nom sientifique : ${plant.scientificName}`;
     const category = document.createElement("p");
     category.textContent = `Catégorie : ${plant.category}`;
     const exposition = document.createElement("p");
@@ -96,8 +124,9 @@ function creatPlantCarte(plant) {
         stock.className = "critical";
     } else {
         stock.textContent = "En stock";
+         stock.className = "in-stock";
     }
-    div2.append(name, category, exposition, quantity, price, stock);
+    div2.append(name,scientificName , category, exposition, quantity, price, stock);
 
     const div3 = document.createElement("div");
     div3.className = "plant-actions";
@@ -111,6 +140,7 @@ function creatPlantCarte(plant) {
     btnModif.textContent = "Modifier";
     btnModif.className = "btnModif"
     btnModif.dataset.id = `${plant.id}`;
+    btnModif.href ="#plant-form"
     // btnModif .onclick = modifyPlant(plant.id)
     div3.append(btnDelet, btnModif);
 
@@ -164,11 +194,14 @@ function modifyPlant(id) {
     plantToEdit = id;
 
     plantName.value = plantToModify.name;
+    plantScientific.value=plantToModify.scientificName
     plantCategory.value = plantToModify.category;
     plantExposure.value = plantToModify.exposition;
     plantQuantity.value = plantToModify.quantity;
     plantPrice.value = plantToModify.price;
     plantImage.value = plantToModify.image;
+
+    document.getElementById("plant-form-element").scrollIntoView();
 }
 
 function updatePlant() {
@@ -176,6 +209,7 @@ function updatePlant() {
 
 
     plant.name = plantName.value;
+    plant.scientificName =plantScientific.value;
     plant.category = plantCategory.value;
     plant.exposition = plantExposure.value;
     plant.quantity = Number(plantQuantity.value);
@@ -186,26 +220,33 @@ function updatePlant() {
 
     plantForm.reset();
     plantToEdit = null;
+          btnAjouterPlant.textContent= "Ajouter une plante";
 }
 
 plantContainer.addEventListener("click", (event) => {
     const btnModif = event.target.closest(".btnModif");
-
     if (btnModif) {
         const id = btnModif.dataset.id;
         modifyPlant(id);
+        btnAjouterPlant.textContent= "modifier";
     }
+   
 });
+
 
 plantForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
     if (plantToEdit !== null ) {
         updatePlant();
+       
+     
     } else {
         addPlant();
+        
     }
 });
+
 
 //---------------------------------------------------------------Deletcard
 
@@ -224,12 +265,43 @@ plantContainer.addEventListener("click", (event) => {
         deletPlan(id);
     }
 });
+//----------------------------------------------------------------------filterbycategorie
 
 
-//-----------------------------------------------------------------------formvalidation
+// function FiltByCategorie() {
+//     let filteredplants;
 
+//     if (plantCategory.value.trim()) {
+//         filteredplants = allplantes.plantes.filter(b => b.category === plantCategory.value.trim());
+//     }
+//     else {
+//         filteredplants = allplantes.plantes;
+//     }
 
+//     biblio.innerHTML = "";
 
+//     if (filteredplants.length === 0) {
+//         biblio.textContent = "Aucun plante trouvé.";
+//     }
+//     else {
+//         filteredplants.forEach(b => {
+//             biblio.appendChild(creatPlantCarte(b));
+//         });
+//     }
+// }
+
+// filterByCategorie.addEventListener("change", FiltByCategorie);
+
+//------------------------------------------------------------------------------------formvalidation
+
+// const nomRegex = /^[a-zA-Z ]+$/;
+// const nomSpecRegex = /^[a-zA-Z ]+$/;
+// const quantiteRegex = /^[0-9]+$/;
+// const prixRegex = /^[0-9]+(\.[0-9]+)?$/;
+// const imgRegex = /^https?:\/\/.+$/;
+// plantCategory.value !== ""
+// plantExposure.value !== ""
+// plantWatering.value !== ""
 
 
 // function displayPlantes(plantes) {
