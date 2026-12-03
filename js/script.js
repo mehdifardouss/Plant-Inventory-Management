@@ -331,7 +331,39 @@ filterCategory.addEventListener("change", FiltByCategorie);
 
 //---------------------------------------sort
 
+function sortPlantes( array , condition) {
+array.sort(condition)
+displayPlantes(array)
 
+}
+
+sortPlants.addEventListener("change", () => {
+
+    if (sortPlants.value === "all") {
+        displayPlantes(allplantes.plants);
+    }
+    else if (sortPlants.value === "name-asc") {
+        sortPlantes(allplantes.plants,);
+    }
+    else if (sortPlants.value === "name-desc") {
+        sortPlantes(allplantes.plants, );
+    }
+    else if (sortPlants.value === "price-asc") {
+        sortPlantes(allplantes.plants, );
+    }
+    else if (sortPlants.value === "price-desc") {
+        sortPlantes(allplantes.plants, );
+    }
+    else if (sortPlants.value === "quantity-asc") {
+        sortPlantes(allplantes.plants, );
+    }
+    else if (sortPlants.value === "quantity-desc") {
+        sortPlantes(allplantes.plants, );
+    }
+     
+});
+
+//--------------------------------------------------------search
 
 
 
