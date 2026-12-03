@@ -330,7 +330,6 @@ filterCategory.addEventListener("change", FiltByCategorie);
 
 
 //---------------------------------------sort
-
 function sortPlantes( array , condition) {
 array.sort(condition)
 displayPlantes(array)
@@ -363,8 +362,16 @@ sortPlants.addEventListener("change", () => {
      
 });
 
+
 //--------------------------------------------------------search
 
+
+function searchPlante(){
+    const SearchedPlant = searchPlant.value.toLowerCase().trim()
+let plantSerached = allplantes.plants.filter( p => p.name.toLowerCase().includes(SearchedPlant))
+displayPlantes(plantSerached)
+}
+searchPlant.addEventListener("input", searchPlante);
 
 
 
