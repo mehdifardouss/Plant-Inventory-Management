@@ -1,6 +1,7 @@
 
 const url = "data/plants.json"
 let allplantes = returneData();
+let filteredplants =[];
 let plantToEdit = null; 
 
 //---localstorage
@@ -9,7 +10,7 @@ localStorage.setItem("plants" , JSON.stringify(allplantes))
 }
 function returneData(){
 const lesPlantes = localStorage.getItem("plants")
-return JSON.parse(lesPlantes) || [] ;
+return JSON.parse(lesPlantes) ||{plants:[] };
 }
 //-------------------dom
 const plantContainer = document.getElementById("plants-container");
@@ -46,15 +47,52 @@ const quantiteError = document.getElementById("quantiteeror");
 const prixError = document.getElementById("prixerror");
 const imgError = document.getElementById("imgerror");
 
+//---------------------- DOMsearchetfilter
+
+const searchPlant = document.getElementById("search-plant");
+const filterCategory = document.getElementById("filter-category");
+const sortPlants = document.getElementById("sort-plants");
+
 // const btnDelet = document.querySelectorAll(".btnDelet");
 // const btnModif =document.querySelectorAll(".btnModif");
 
 
+
+//-------------------fetchdataplant
+
+
+function getDataPlants() {
+     const savedPlants = localStorage.getItem("plants");
+
+    if (savedPlants) {
+        allplantes = JSON.parse(savedPlants);
+        displayPlantes(allplantes.plants);}
+        else{
+              fetch(url)
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error("Erreur dans la récupération des plantes");
+            }
+            return response.json();
+        })
+        .then(function (data) {
+            allplantes = data
+             saveData();
+            displayPlantes(allplantes.plants)
+            console.log(allplantes)
+        })
+        .catch(function (error) {
+            console.log(error);
+        });
+        }
+  
+}
+
 //-------------dashbordstate
 
 
-function updateDashboard() {
-    const plants = allplantes.plants;
+function updateDashboard(array) {
+    const plants = array;
 
     const totalReferences = plants.length;
 
@@ -69,26 +107,6 @@ function updateDashboard() {
     allPlant.textContent = totalReferences;
     allPlantQuantity.textContent = totalStock;
     totalValuee.textContent = totalValue + " DH";
-}
-//-------------------fetchdataplant
-
-
-function getDataPlants() {
-    fetch(url)
-        .then(function (response) {
-            if (!response.ok) {
-                throw new Error("Erreur dans la récupération des plantes");
-            }
-            return response.json();
-        })
-        .then(function (data) {
-            allplantes = data
-            displayPlantes(allplantes.plants)
-            console.log(allplantes)
-        })
-        .catch(function (error) {
-            console.log(error);
-        });
 }
 
 //------------------------CreatPlantCard
@@ -114,6 +132,8 @@ function creatPlantCarte(plant) {
     category.textContent = `Catégorie : ${plant.category}`;
     const exposition = document.createElement("p");
     exposition.textContent = `Exposition : ${plant.exposition}`;
+    const Arrosage = document.createElement("p");
+    Arrosage.textContent = `Arrosage : ${plant.watering}`;
     const quantity = document.createElement("p");
     quantity.textContent = `Quantité : ${plant.quantity}`;
     const price = document.createElement("p");
@@ -126,7 +146,7 @@ function creatPlantCarte(plant) {
         stock.textContent = "En stock";
          stock.className = "in-stock";
     }
-    div2.append(name,scientificName , category, exposition, quantity, price, stock);
+    div2.append(name,scientificName , category, exposition,Arrosage, quantity, price, stock);
 
     const div3 = document.createElement("div");
     div3.className = "plant-actions";
@@ -147,6 +167,7 @@ function creatPlantCarte(plant) {
     div1.append(img, div2, div3);
 
     return div1;
+
 }
 
 //-------------------------------------display
@@ -157,7 +178,7 @@ function displayPlantes(plants) {
     plants.forEach(p => {
         plantContainer.append(creatPlantCarte(p));
     });
-    updateDashboard();
+    updateDashboard(allplantes.plants);
 }
 
 //-----------------------------------------AddfRomform
@@ -169,14 +190,19 @@ function addPlant() {
         id: Date.now(),
         image: plantImage.value,
         name: plantName.value,
+        scientificName:plantScientific.value,
         category: plantCategory.value,
         exposition: plantExposure.value,
+        watering:plantWatering.value,
         quantity: Number(plantQuantity.value),
         price: Number(plantPrice.value),
 
     }
+   
     allplantes.plants.push(newPlant)
+     saveData();
     displayPlantes(allplantes.plants);
+
     plantForm.reset();
 }
 
@@ -194,28 +220,29 @@ function modifyPlant(id) {
     plantToEdit = id;
 
     plantName.value = plantToModify.name;
-    plantScientific.value=plantToModify.scientificName
+    plantScientific.value=plantToModify.scientificName;
     plantCategory.value = plantToModify.category;
     plantExposure.value = plantToModify.exposition;
+    plantWatering.value = plantToModify.watering;
     plantQuantity.value = plantToModify.quantity;
     plantPrice.value = plantToModify.price;
     plantImage.value = plantToModify.image;
-
     document.getElementById("plant-form-element").scrollIntoView();
 }
 
 function updatePlant() {
     const plant = allplantes.plants.find(p => p.id == plantToEdit);
 
-
+    plant.id =plant.id
     plant.name = plantName.value;
     plant.scientificName =plantScientific.value;
     plant.category = plantCategory.value;
     plant.exposition = plantExposure.value;
+    plant.watering = plantWatering.value;
     plant.quantity = Number(plantQuantity.value);
     plant.price = Number(plantPrice.value);
     plant.image = plantImage.value;
-
+saveData();
     displayPlantes(allplantes.plants);
 
     plantForm.reset();
@@ -226,7 +253,7 @@ function updatePlant() {
 plantContainer.addEventListener("click", (event) => {
     const btnModif = event.target.closest(".btnModif");
     if (btnModif) {
-        const id = btnModif.dataset.id;
+        const id = Number(btnModif.dataset.id);
         modifyPlant(id);
         btnAjouterPlant.textContent= "modifier";
     }
@@ -250,47 +277,64 @@ plantForm.addEventListener("submit", (event) => {
 
 //---------------------------------------------------------------Deletcard
 
+
+
 function deletPlan(id) {
     allplantes.plants = allplantes.plants.filter(p => p.id !== id);
-    console.log(allplantes.plants);
-    displayPlantes(allplantes.plants);
 
+    saveData();
+
+    if (searchPlant.value.trim() !== "") {
+        searchPlante();
+    } else if (filterCategory.value !== "all") {
+        FiltByCategorie();
+    } else {
+        displayPlantes(allplantes.plants);
+    }
 }
 
 plantContainer.addEventListener("click", (event) => {
     const btnDelet = event.target.closest(".btnDelet");
     if (btnDelet) {
-        const id = btnDelet.dataset.id;
+        const id =  Number(btnDelet.dataset.id);
         // console.log(id);
         deletPlan(id);
     }
+   
 });
-//----------------------------------------------------------------------filterbycategorie
+//---------------------------------------------------------------------------filter&sort&search
+
+// //-------------------filter
+
+function FiltByCategorie() {
+  
+    if (filterCategory.value !== "all") 
+        {filteredplants = allplantes.plants.filter(b => b.category === filterCategory.value.trim());}
+    else
+        {filteredplants = allplantes.plants;}
+
+    plantContainer.innerHTML = "";
+
+    if (filteredplants.length === 0)
+
+        { plantContainer.textContent = "Aucun plante trouvé.";}
+
+    else {
+        displayPlantes(filteredplants)
+        updateDashboard(filteredplants)
+    }
+    
+}
+
+filterCategory.addEventListener("change", FiltByCategorie);
 
 
-// function FiltByCategorie() {
-//     let filteredplants;
+//---------------------------------------sort
 
-//     if (plantCategory.value.trim()) {
-//         filteredplants = allplantes.plantes.filter(b => b.category === plantCategory.value.trim());
-//     }
-//     else {
-//         filteredplants = allplantes.plantes;
-//     }
 
-//     biblio.innerHTML = "";
 
-//     if (filteredplants.length === 0) {
-//         biblio.textContent = "Aucun plante trouvé.";
-//     }
-//     else {
-//         filteredplants.forEach(b => {
-//             biblio.appendChild(creatPlantCarte(b));
-//         });
-//     }
-// }
 
-// filterByCategorie.addEventListener("change", FiltByCategorie);
+
 
 //------------------------------------------------------------------------------------formvalidation
 
@@ -302,6 +346,17 @@ plantContainer.addEventListener("click", (event) => {
 // plantCategory.value !== ""
 // plantExposure.value !== ""
 // plantWatering.value !== ""
+
+
+
+getDataPlants()
+
+
+
+
+
+
+
 
 
 // function displayPlantes(plantes) {
@@ -334,5 +389,3 @@ plantContainer.addEventListener("click", (event) => {
 
 //     })
 // }
-
-getDataPlants()
