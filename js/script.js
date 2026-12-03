@@ -5,14 +5,7 @@ let filteredplants = [];
 let plantToEdit = null;
 
 //---localstorage
-function saveData() {
-    localStorage.setItem("plants", JSON.stringify(allplantes))
-}
-
-function returneData() {
-    const lesPlantes = localStorage.getItem("plants")
-    return JSON.parse(lesPlantes) || { plants: [] };
-}
+//-------voiredossier js/localstorage.js
 
 //-------------------dom
 //------voiredossier js/ DOMException.js
