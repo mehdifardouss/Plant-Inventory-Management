@@ -1,7 +1,7 @@
 const villeUrl = "data/ville.json"
 const url = "data/plants.json"
-// const meteoApi =
- const urlAltitudeEtLangetudeVille = `https://geocoding-api.open-meteo.com/v1`;
+const urlMeteo = "https://api.open-meteo.com/v1/forecast";
+const urlAltitudeEtLangetudeVille = `https://geocoding-api.open-meteo.com/v1`;
 console.log("hello");
 
 
@@ -44,7 +44,7 @@ function getDataPlants() {
 }
 
 
-function FetchMeteo() {
+function getDataVille() {
     fetch(villeUrl)
         .then(response => {
             if (!response.ok) { throw new Error("Erreur dans la recuperation des ville"); }
@@ -53,9 +53,10 @@ function FetchMeteo() {
         })
         .then(data => {
             ville = data
-            console.log(ville)
             creatCitysInput(ville);
-            creatCitysInput(ville)
+            console.log(ville)
+
+
         })
         .catch(function (error) {
             Swal.fire({
@@ -71,59 +72,65 @@ function FetchMeteo() {
         });
 };
 
-function getMeteoData() {
+function getDataMeteo() {
 
-    fetch(meteoApi)
+    fetch(`${urlMeteo}?latitude=${villeCordonne.latitude}&longitude=${villeCordonne.longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`)
         .then(response => {
             if (!response.ok) { throw new Error(" un probleme est survenue lors de fetch de meteo "); }
             return response.json()
         })
 
         .then(data => {
-            data = meteo;
-            console.log(meteo)
+            meteo = data;
+            console.log(data)
+            afficherMeteo()
         })
         .catch(error => {
-             Swal.fire({
-                    title: "Oups ! Une erreur est survenue",
-                    text: "Impossible de récupérer les plantes. réessayez.",
-                    icon: "error",
-                    background: "#121419",
-                    color: "#075f29",
-                    confirmButtonText: "Réessayer",
-                    confirmButtonColor: "#084b11",
-                });
+            Swal.fire({
+                title: "Oups ! Une erreur est survenue",
+                text: "Impossible de récupérer les plantes. réessayez.",
+                icon: "error",
+                background: "#121419",
+                color: "#075f29",
+                confirmButtonText: "Réessayer",
+                confirmButtonColor: "#084b11",
+            });
 
         })
 }
 
- function getCityCoordinates(city) {
+function getDataCordonne(city) {
 
-     fetch(`${urlAltitudeEtLangetudeVille}/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`)
-     .then( response => { 
-        if(!response.ok)
-    { throw new Error (" une ereure est survenu lors de fetch de cordone de ville")};
-        return response.json()})
+    fetch(`${urlAltitudeEtLangetudeVille}/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`)
+        .then(response => {
+            if (!response.ok) { throw new Error(" une ereure est survenu lors de fetch de cordone de ville") };
+            return response.json()
+        })
 
-        .then( data => {
-           villeCordonne = data ;
-          console.log("data est ", villeCordonne);
-        
+        .then(data => {
+            villeCordonne = data.results[0];
+            console.log("data est ", villeCordonne);
+            console.log(villeCordonne.latitude);
+            console.log(villeCordonne.longitude);
+              
+            getDataMeteo()
+
+
         })
         .catch(error => {
             Swal.fire({
-                    title: "Oups ! Une erreur est survenue",
-                    text: "Impossible de récupérer les plantes. réessayez.",
-                    icon: "error",
-                    background: "#121419",
-                    color: "#075f29",
-                    confirmButtonText: "Réessayer",
-                    confirmButtonColor: "#084b11",
-                });
+                title: "Oups ! Une erreur est survenue",
+                text: "Impossible de récupérer les plantes. réessayez.",
+                icon: "error",
+                background: "#121419",
+                color: "#075f29",
+                confirmButtonText: "Réessayer",
+                confirmButtonColor: "#084b11",
+            });
         })
-    }
-    
-    
+}
 
-    
+
+
+
 

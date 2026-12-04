@@ -26,7 +26,7 @@ let plantToEdit = null;
 //-------------dashbordstate
 
 function updateDashboard(array) {
-    
+
     const plants = array;
 
     const totalReferences = plants.length;
@@ -139,19 +139,21 @@ function addPlant() {
         quantity: Number(plantQuantity.value),
         price: Number(plantPrice.value),
     }
-if (newPlant.quantity <= 5) {
-    Swal.fire({
-        title: "Stock faible !",
-        text: `Tu ajoute ${newPlant.quantity} unite le stock sera faible.`,
-        icon: "warning"
-    });
+    if (newPlant.quantity <= 5) {
+        Swal.fire({
+            title: "Stock faible !",
+            text: `Tu ajoute ${newPlant.quantity} unite le stock sera faible.`,
+            icon: "warning"
+        });
 
-}
-else{Swal.fire({
-    title: "Succes !",
-    text: "Plante ajoutee avec succes.",
-    icon: "success"
-});}
+    }
+    else {
+        Swal.fire({
+            title: "Succes !",
+            text: "Plante ajoutee avec succes.",
+            icon: "success"
+        });
+    }
     allplantes.plants.push(newPlant);
     saveData();
 
@@ -209,10 +211,10 @@ function updatePlant() {
 
     UpdateFilter();
     Swal.fire({
-    title: "Succès !",
-    text: "Plante modifie avec succes.",
-    icon: "success"
-});
+        title: "Succès !",
+        text: "Plante modifie avec succes.",
+        icon: "success"
+    });
 }
 
 plantContainer.addEventListener("click", (event) => {
@@ -241,10 +243,10 @@ function deletPlan(id) {
     saveData();
     UpdateFilter();
     Swal.fire({
-    title: "Succès !",
-    text: "Plante supprime avec succes.",
-    icon: "success"
-});
+        title: "Succès !",
+        text: "Plante supprime avec succes.",
+        icon: "success"
+    });
 }
 
 plantContainer.addEventListener("click", (event) => {
@@ -317,37 +319,36 @@ sortPlants.addEventListener("change", UpdateFilter);
 
 //-------------------------afichage des ville dans select
 
-function creatCitysInput (lesville){
+function creatCitysInput(lesville) {
     lesville.forEach(vil => {
-          const villeOption = document.createElement("option");
-          villeOption.textContent =`${vil.ville}`;
-          villeOption.value = `${vil.ville}`;
-          villeOption.id =`${vil.id}`
-          villeOption.className = "inputville"
-          selectVille.append(villeOption);
-       
-         
+        const villeOption = document.createElement("option");
+        villeOption.textContent = `${vil.ville}`;
+        villeOption.value = `${vil.ville}`;
+        villeOption.id = `${vil.id}`
+        villeOption.className = "inputville"
+        selectVille.append(villeOption);
+
+
     }
     );
- 
+
+    }
+    function changeMeteoData() {
+        const villeSelectione = VilleSelectione.value;
+        VilleSelectione.value = ""
+        Nameville.textContent = villeSelectione
+        getDataCordonne(villeSelectione);
+    }
+    
+    function afficherMeteo() {
+    meteoTemperature.textContent = meteo.current.temperature_2m + " °C";
+    precipitations.lastChild.textContent = " " + meteo.current.precipitation + " mm";
+    vitesseDuVent.lastChild.textContent = " " + meteo.current.wind_speed_10m + " km/h";
 }
-function changeMeteoData(lesvilles , meteo){
-   const  villeSelectione = VilleSelectione.value;
-   VilleSelectione.value = ""
-   Nameville.textContent = villeSelectione
-    getCityCoordinates(villeSelectione)
-    console.log(villeSelectione);
-console.log("Latitude :", villeCordonne[0].latitude);
-console.log("Longitude :", villeCordonne[0].longitude);
-console.log("Latitude :");
 
-
-   
-}
-
-searchForMeteo.addEventListener("click" , changeMeteoData)
+    searchForMeteo.addEventListener("click", changeMeteoData)
 
 
 
-FetchMeteo()
-getDataPlants();
+    getDataVille(); 
+    getDataPlants(); 

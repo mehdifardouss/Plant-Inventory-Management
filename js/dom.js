@@ -42,3 +42,6 @@ const selectVille =document.getElementById("villes");
 const Nameville = document.querySelector(".meteo-city")
 const searchForMeteo =document.getElementById("weather-search")
 const VilleSelectione = document.getElementById("ville-choix")
+const meteoTemperature = document.querySelector(".meteo-temperature");
+const vitesseDuVent = document.querySelector(".vitesse-du-vent");
+const precipitations = document.querySelector(".precipitations");
