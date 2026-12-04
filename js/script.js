@@ -5,7 +5,13 @@ let allplantes = returneData();
 let filteredplants = [];
 let ville = [];
 let meteo = [];
+let villeCordonne = []
 let plantToEdit = null;
+
+
+
+
+
 
 //---localstorage
 //-------voiredossier js/localstorage.js
@@ -329,15 +335,17 @@ function changeMeteoData(lesvilles , meteo){
    const  villeSelectione = VilleSelectione.value;
    VilleSelectione.value = ""
    Nameville.textContent = villeSelectione
+    getCityCoordinates(villeSelectione)
+    console.log(villeSelectione);
+console.log("Latitude :", villeCordonne[0].latitude);
+console.log("Longitude :", villeCordonne[0].longitude);
+console.log("Latitude :");
 
 
    
 }
 
 searchForMeteo.addEventListener("click" , changeMeteoData)
-
-
-
 
 
 
