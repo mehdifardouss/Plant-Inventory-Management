@@ -32,10 +32,11 @@ body { background-color: var(--background);color: var(--text);font-family: Arial
 
 
 /* ---------------------css section meteo */
-.list-section {margin-top: 30px;background-color: var(--card);padding: 20px;border: 1px solid var(--border);border-radius: 8px;}
+.list-section {margin-top: 30px;background-color: var(--card);padding: 20px;border: 1px solid var(--border);border-radius: 8px; position: relative; }
 .list-heading {display: flex;justify-content: space-between;align-items: center;margin-bottom: 20px;}
 .list-heading h2 {font-size: 22px;}
 #city-input{width: 92%;}
+
 
 /* ---------------------css button  */
 #add-plant-button a {text-decoration: none; color: rgb(7, 7, 7);}
@@ -43,16 +44,18 @@ button {background-color: var(--green);color: black;padding:  15px;border: none;
 
 
 /* ---------------------css weather */
-.weather-widget {background-color: var(--background);padding: 20px; border-radius: 10px;}
-.meteo-search { display: flex;  gap: 20px;}
-.meteo-search input { flex: 1;}
-.meteo-result {background-color: var(--background);color: white;padding: 25px;margin-top: 20px;border-radius: 10px;}
-.meteo-city { color: var(--text);  font-size: 18px;}
-.meteo-temperature { font-size: 55px; margin-top: 15px;}
-.meteo-details { display: flex; gap: 30px;  margin-top: 20px;}
-.weather-advice { background-color: var(--green); padding: 15px; margin-top: 25px; border-radius: 8px;}
-.weather-advice h3 {margin-bottom: 10px;color:var(--background);}
-.weather-advice p { color:var(--background);}
+
+.article-meteo {display: block;margin-bottom: 50px;}
+.weather-widget {position: relative;margin: 30px auto;width: 90%;height: auto;padding: 35px;border-radius: 15px;background: url("../assest/weather-background.png")  ;border: 1px solid var(--border);}
+.meteo-search {display: flex;gap: 20px;}
+.meteo-search input {width: 78%;}
+.meteo-result { color: white;padding: 25px;margin-top: 25px;border-radius: 10px;background-color: rgba(0, 0, 0, 0.6);}
+.meteo-city { color: var(--green);font-size: 52px;margin-left: 45%; margin-bottom: 50PX;}
+.meteo-details {   display: flex;gap: 30px; margin-top: 20px;flex-wrap: wrap;}
+.meteo-states {display: flex;align-items: center;justify-content: space-between;gap: 20px;font-size: 55px;flex-wrap: wrap;     margin-top: 15px;padding: 30PX;}
+.weather-advice {background-color: var(--green); color: var(--background);padding: 15px;margin-top: 25px;border-radius: 8px;}
+.weather-advice h3 { margin-bottom: 30px;}
+.weather-advice p { color: var(--background);}
 
 
 /* ---------------------css input form  */
@@ -100,7 +103,10 @@ input,select {padding: 15px;background-color: var(--background);color: white;bor
 .header {flex-direction: column; gap: 15px;}
  .nav-button{display: none;} 
 .hero-content { top:12%;position: absolute; }
-.page {width: 95%;padding-top:800PX;}}
+.dashboard-stats {
+    margin-top: 20px;
+}
+.page {width: 95%;padding-top:500PX;}}
  
 
 
@@ -112,6 +118,9 @@ input,select {padding: 15px;background-color: var(--background);color: white;bor
     .page {width: 95%;padding-top: 90%;}
     .inventory-controls { flex-direction: column;}
     .weather-widget {flex-direction: column;}
+    .dashboard-stats {
+    margin-top: 220px;
+}
     .footer-top {flex-direction: column; gap: 20px;}
     .meteo-search {flex-direction: column;}
     .meteo-details {flex-direction: column;gap: 10px;}

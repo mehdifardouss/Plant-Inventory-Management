@@ -78,10 +78,12 @@
 
         <!-- meteo -->
         <section class="list-section" id="weather">
-
             <div class="list-heading">
                 <h2>Meteo de la pepiniere</h2>
             </div>
+         
+
+            
             <div class="weather-widget">
                 <div class="meteo-search">
                     <label for="ville-choix">Choisissez une ville :</label>
@@ -97,13 +99,14 @@
 
                 <div class="meteo-result">
                     <div id="weather-result" aria-live="polite">
-                        <article>
-                            <p class="meteo-city"></p>
-                            <h1 class="meteo-temperature"></h1>
-                            <div class="meteo-details">
-                                <p class="vitesse-du-vent"><i class="fa-solid fa-wind"></i>  </p>
-                                <p class="precipitations"><i class="fa-solid fa-cloud-showers-heavy"></i>  </p>
-                            </div>
+                        <article class="article-meteo">
+                            <p class="meteo-city"> ville</p>
+                          <div class="meteo-states">
+                                <p class="meteo-temperature"> 00</p>
+                                <p class="vitesse-du-vent"><i class="fa-solid fa-wind"></i> 00 </p>
+                                <p class="precipitations"><i class="fa-solid fa-cloud-showers-heavy"></i> 0 </p>
+                         </div>
+                            
                             <div class="weather-advice">
                                 <h3>Conseil pour vos plantes</h3>
                                 <p>Verifiez l'humidite du sol avant d'arroser vos plantes.</p>
