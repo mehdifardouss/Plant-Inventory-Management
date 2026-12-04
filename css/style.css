@@ -1,6 +1,6 @@
  /* ---------------------css generale */
 * {margin: 0;padding: 0;box-sizing: border-box;}
-:root {--green: #10b981;--background: #080808;--card: #111815;--border: #24352d;--text: #ffffff;--gray: #999999;}
+:root {--green: #10b981;--background: #0a0a0a;--card: #111815;--border: #24352d;--text: #ffffff;--gray: #999999;}
 body { background-color: var(--background);color: var(--text);font-family: Arial, sans-serif;}
 
 
@@ -12,7 +12,7 @@ body { background-color: var(--background);color: var(--text);font-family: Arial
 .logo { display: flex; align-items: center;gap: 10px;;}
 .logo img {width: 150px;margin-left: 50px;}
 .nav-links {display: flex;gap: 80px;list-style: none;}
-.nav-links a { color: white;text-decoration: none;}j
+.nav-links a { color: white;text-decoration: none;}
 .nav-links a:hover {color: var(--green); }
 .nav-button {background-color: var(--green);color: black;padding: 15px;text-decoration: none;border-radius: 5px;margin-right: 50px;}
 
@@ -32,33 +32,41 @@ body { background-color: var(--background);color: var(--text);font-family: Arial
 
 
 /* ---------------------css section meteo */
-.list-section {margin-top: 30px;background-color: var(--card);padding: 20px;border: 1px solid var(--border);border-radius: 8px;}
+.list-section {margin-top: 30px;background-color: var(--card);padding: 20px;border: 1px solid var(--border);border-radius: 8px; position: relative; }
 .list-heading {display: flex;justify-content: space-between;align-items: center;margin-bottom: 20px;}
 .list-heading h2 {font-size: 22px;}
 #city-input{width: 92%;}
 
-/* ---------------------css button  */
-button {background-color: var(--green);color: black;padding:  15px;border: none;border-radius: 5px;}
-button:hover {background-color: #34d399;}
 
-/* WEATHER */
-.weather-widget {background-color: var(--background);padding: 20px; border-radius: 10px;}
-.meteo-search { display: flex;  gap: 20px;}
-.meteo-search input { flex: 1;}
-.meteo-result {background-color: var(--background);color: white;padding: 25px;margin-top: 20px;border-radius: 10px;}
-.meteo-city { color: var(--text);  font-size: 18px;}
-.meteo-temperature { font-size: 55px; margin-top: 15px;}
-.meteo-details { display: flex; gap: 30px;  margin-top: 20px;}
-.weather-advice { background-color: var(--green); padding: 15px; margin-top: 25px; border-radius: 8px;}
-.weather-advice h3 {margin-bottom: 10px;color:var(--background);}
-.weather-advice p { color:var(--background);}
+/* ---------------------css button  */
+#add-plant-button a {text-decoration: none; color: rgb(7, 7, 7);}
+button {background-color: var(--green);color: black;padding:  15px;border: none;border-radius: 5px;}
+
+
+/* ---------------------css weather */
+
+.article-meteo {display: block;margin-bottom: 50px;}
+.weather-widget {position: relative;margin: 30px auto;width: 90%;height: auto;padding: 35px;border-radius: 15px;background: url("../assest/weather-background.png")  ;border: 1px solid var(--border);}
+.meteo-search {display: flex;gap: 20px;}
+.meteo-search input {width: 78%;}
+.meteo-result { color: white;padding: 25px;margin-top: 25px;border-radius: 10px;background-color: rgba(0, 0, 0, 0.6);}
+.meteo-city { color: var(--green);font-size: 52px;margin-left: 20px; margin-bottom: 50PX;}
+.meteo-details {   display: flex;gap: 30px; margin-top: 20px;flex-wrap: wrap;}
+.meteo-states {display: flex;align-items: center;justify-content: space-between;gap: 20px;font-size: 55px;flex-wrap: wrap;     margin-top: 15px;padding: 30PX;}
+.weather-advice {background-color: var(--green); color: var(--background);padding: 15px;margin-top: 25px;border-radius: 8px;}
+.weather-advice h3 { margin-bottom: 30px;}
+.weather-advice p { color: var(--background);}
+.meteo-icon {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+}
 
 
 /* ---------------------css input form  */
 input,select {padding: 15px;background-color: var(--background);color: white;border: 1px solid var(--border);border-radius: 5px;}
 
 /* ---------------------css inventory   */
-
 .inventory-controls {display: flex; gap: 10px;flex-wrap: wrap;}
 #search-plant{width: 75%;}
 .inventory-controls input {width: 80%;}
@@ -66,22 +74,25 @@ input,select {padding: 15px;background-color: var(--background);color: white;bor
 
 /* ---------------------css PLANTE ARTICL   */
 
-.plant-card {background-color: var(--background);border: 1px solid var(--border);border-radius: 8px;}
+.plant-card {background-color: var(--background);border: 1px solid var(--border);border-radius: 8px;  position: relative;}
+
 .plant-card img {width: 100%;height: 180px;object-fit: cover;}
 .plant-info { padding: 15px;}
 .plant-info h3 {margin: 10px;}
 .plant-info p {color: var(--gray); margin: 5px;}
 .price {color: var(--green);font-weight: bold;}
-.critical {color: #4a0606;font-weight: bold;}
 .plant-actions { display: flex; flex-direction: column;gap: 10px;margin-top: 15px;}
+.plant-info span { position: absolute;top: 10px;left: 10px;font-weight: bolder;padding: 10px;border-radius: 10px;}
+.critical {background-color: #860707;color: white;font-weight: bold;padding: 10px;border-radius: 10px;}
+.in-stock {background-color: #033a27;color: white;font-weight: bold;padding: 10px;border-radius: 10px;}
 
-/* ---------------------css form   */
-
+/* ---------------------css form   */*  
 #plant-form-element {display: flex;flex-direction: column;gap: 15px;}
 #cancel-edit { background-color: #444444; color: white;}
+.btnDelet{background-color: red;}
+
 
 /* ---------------------css footer   */
-
 .footer {background-color: var(--card);padding: 50px ;border-top: 2px solid var(--border);}
 .footer-top {display: flex;justify-content: space-between;}
 .footer-links {display: flex;flex-direction: column;gap: 10px;}
@@ -96,9 +107,11 @@ input,select {padding: 15px;background-color: var(--background);color: white;bor
 #plants-container {grid-template-columns: repeat(2, 1fr);}
 .header {flex-direction: column; gap: 15px;}
  .nav-button{display: none;} 
-.hero-content { top:12%;position: absolute; }
-.page {width: 95%;padding-top:800PX;}}
- 
+.hero-content { top:12%;position: absolute;  }
+.dashboard-stats {margin-top: 20px;}
+.page {width: 95%;padding-top:500PX;}}
+.hero-content h1{font-size: 60px; }
+.hero-content p{font-size: 30px;  }
 
 
 /* ---------------------css respons phone   */
@@ -109,15 +122,16 @@ input,select {padding: 15px;background-color: var(--background);color: white;bor
     .page {width: 95%;padding-top: 90%;}
     .inventory-controls { flex-direction: column;}
     .weather-widget {flex-direction: column;}
+    .dashboard-stats {margin-top: 220px;}
     .footer-top {flex-direction: column; gap: 20px;}
     .meteo-search {flex-direction: column;}
     .meteo-details {flex-direction: column;gap: 10px;}
+     .meteo-states{ display: block; align-items: center; justify-content: center;}
     .hero-content { top:17%;position: absolute; }
     .page-heading h1 { font-size: 20px;margin-bottom: 10px; color: var(--green); text-align: center;}
     .page-heading p {color: white ; text-align: center; font-size: 15px}
     .nav-button{display: none;}
    
 }
-   
+   .meteo-search label { display: flex;  align-items: center}
 
-    
