@@ -1,7 +1,10 @@
 
-const url = "data/plants.json"
+
+
 let allplantes = returneData();
 let filteredplants = [];
+let ville = [];
+let meteo = [];
 let plantToEdit = null;
 
 //---localstorage
@@ -17,11 +20,12 @@ let plantToEdit = null;
 //-------------dashbordstate
 
 function updateDashboard(array) {
+    
     const plants = array;
 
     const totalReferences = plants.length;
 
-    const totalStock = plants.reduce((total, plant) => {
+    const totalstock = plants.reduce((total, plant) => {
         return total + plant.quantity;
     }, 0);
 
@@ -30,7 +34,7 @@ function updateDashboard(array) {
     }, 0);
 
     allPlant.textContent = totalReferences;
-    allPlantQuantity.textContent = totalStock;
+    allPlantQuantity.textContent = totalstock;
     totalValuee.textContent = totalValue + " DH";
 }
 
@@ -293,17 +297,49 @@ function UpdateFilter() {
     }
 }
 
-//-------------------SORT
+//-------------------sort
 
 function sortPlantes(array, condition) {
     const sortedPlants = array.sort(condition);
     displayPlantes(sortedPlants);
 }
 
-//-------------------------EVENTS
-
+//-------------------------events
 filterCategory.addEventListener("change", UpdateFilter);
 searchPlant.addEventListener("input", UpdateFilter);
 sortPlants.addEventListener("change", UpdateFilter);
 
+//-------------------------afichage des ville dans select
+
+function creatCitysInput (lesville){
+    lesville.forEach(vil => {
+          const villeOption = document.createElement("option");
+          villeOption.textContent =`${vil.ville}`;
+          villeOption.value = `${vil.ville}`;
+          villeOption.id =`${vil.id}`
+          villeOption.className = "inputville"
+          selectVille.append(villeOption);
+       
+         
+    }
+    );
+ 
+}
+function changeMeteoData(lesvilles , meteo){
+   const  villeSelectione = VilleSelectione.value;
+   VilleSelectione.value = ""
+   Nameville.textContent = villeSelectione
+
+
+   
+}
+
+searchForMeteo.addEventListener("click" , changeMeteoData)
+
+
+
+
+
+
+FetchMeteo()
 getDataPlants();

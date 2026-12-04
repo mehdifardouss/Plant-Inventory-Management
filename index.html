@@ -84,9 +84,12 @@
             </div>
             <div class="weather-widget">
                 <div class="meteo-search">
-                    <select name="city" id="city-input">
-                        
-                    </select>
+                    <label for="ville-choix">Choisissez une ville :</label>
+<input list="villes" id="ville-choix" name="ville" placeholder="Tapez pour rechercher..." />
+
+<datalist id="villes">
+  
+</datalist>
                     <button type="button" id="weather-search">
                         Rechercher
                     </button>
@@ -95,7 +98,7 @@
                 <div class="meteo-result">
                     <div id="weather-result" aria-live="polite">
                         <article>
-                            <p class="meteo-city">Youssoufia, Maroc</p>
+                            <p class="meteo-city"></p>
                             <h1 class="meteo-temperature">25°C</h1>
                             <div class="meteo-details">
                                 <p class="vitesse-du-vent"><i class="fa-solid fa-wind"></i> 21 km/h </p>
@@ -272,6 +275,7 @@
 
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/localstorage.js"></script>
     <script src="js/fetch.js"></script>
     <script src="js/dom.js" ></script>
     <script src="js/script.js" ></script>

@@ -36,3 +36,9 @@ const imgError = document.getElementById("imgerror");
 const searchPlant = document.getElementById("search-plant");
 const filterCategory = document.getElementById("filter-category");
 const sortPlants = document.getElementById("sort-plants");
+
+//--------------------DomVilleMeteo
+const selectVille =document.getElementById("villes");
+const Nameville = document.querySelector(".meteo-city")
+const searchForMeteo =document.getElementById("weather-search")
+const VilleSelectione = document.getElementById("ville-choix")

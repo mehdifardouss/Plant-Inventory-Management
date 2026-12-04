@@ -1,5 +1,7 @@
 const villeUrl = "data/ville.json"
-let ville = [];
+const url = "data/plants.json"
+const meteoApi =
+
 console.log("hello");
 
 
@@ -25,19 +27,19 @@ function getDataPlants() {
                 displayPlantes(allplantes.plants)
                 console.log(allplantes)
             })
-           .catch(function (error) {
-    Swal.fire({
-         title: "Oups ! Une erreur est survenue",
-        text: "Impossible de récupérer les plantes. réessayez.",
-        icon: "error",
-        background: "#121419",
-        color: "#075f29",
-        confirmButtonText: "Réessayer",
-        confirmButtonColor: "#084b11",
-    });
+            .catch(function (error) {
+                Swal.fire({
+                    title: "Oups ! Une erreur est survenue",
+                    text: "Impossible de récupérer les plantes. réessayez.",
+                    icon: "error",
+                    background: "#121419",
+                    color: "#075f29",
+                    confirmButtonText: "Réessayer",
+                    confirmButtonColor: "#084b11",
+                });
 
-    console.log(error);
-});;
+                console.log(error);
+            });;
     }
 }
 
@@ -45,18 +47,18 @@ function getDataPlants() {
 function FetchMeteo() {
     fetch(villeUrl)
         .then(response => {
-            if (!response.ok) 
-                {throw new Error("Erreur dans la recuperation des ville");}
+            if (!response.ok) { throw new Error("Erreur dans la recuperation des ville"); }
 
             return response.json()
         })
         .then(data => {
             ville = data
             console.log(ville)
+            creatCitysInput(ville);
+            creatCitysInput(ville)
         })
         .catch(function (error) {
             Swal.fire({
-
                 title: "Oups ! Une erreur est survenue",
                 text: "Impossible de récupérer les ville. réessayez.",
                 icon: "error",
@@ -69,4 +71,28 @@ function FetchMeteo() {
         });
 };
 
-FetchMeteo()
+function getMeteoData() {
+
+    fetch(meteoApi)
+        .then(response => {
+            if (!response.ok) { throw new Error(" un probleme est survenue lors de fetch de meteo "); }
+            return response.json()
+        })
+
+        .then(data => {
+            data = meteo;
+            console.log(meteo)
+        })
+        .catch(error => {
+             Swal.fire({
+                    title: "Oups ! Une erreur est survenue",
+                    text: "Impossible de récupérer les plantes. réessayez.",
+                    icon: "error",
+                    background: "#121419",
+                    color: "#075f29",
+                    confirmButtonText: "Réessayer",
+                    confirmButtonColor: "#084b11",
+                });
+
+        })
+}

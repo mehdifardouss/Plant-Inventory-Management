@@ -121,6 +121,5 @@ input,select {padding: 15px;background-color: var(--background);color: white;bor
     .nav-button{display: none;}
    
 }
-   
+   .meteo-search label { display: flex;  align-items: center}
 
-    
