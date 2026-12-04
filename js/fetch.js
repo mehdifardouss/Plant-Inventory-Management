@@ -74,7 +74,7 @@ function getDataVille() {
 
 function getDataMeteo() {
 
-    fetch(`${urlMeteo}?latitude=${villeCordonne.latitude}&longitude=${villeCordonne.longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`)
+    fetch(`${urlMeteo}?latitude=${villeCordonne.latitude}&longitude=${villeCordonne.longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code     `)
         .then(response => {
             if (!response.ok) { throw new Error(" un probleme est survenue lors de fetch de meteo "); }
             return response.json()

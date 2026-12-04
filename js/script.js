@@ -332,23 +332,49 @@ function creatCitysInput(lesville) {
     }
     );
 
-    }
-    function changeMeteoData() {
-        const villeSelectione = VilleSelectione.value;
-        VilleSelectione.value = ""
-        Nameville.textContent = villeSelectione
-        getDataCordonne(villeSelectione);
-    }
-    
-    function afficherMeteo() {
-    meteoTemperature.textContent = meteo.current.temperature_2m + " °C";
-    precipitations.lastChild.textContent = " " + meteo.current.precipitation + " mm";
-    vitesseDuVent.lastChild.textContent = " " + meteo.current.wind_speed_10m + " km/h";
+}
+function changeMeteoData() {
+    const villeSelectione = VilleSelectione.value;
+    VilleSelectione.value = ""
+    Nameville.textContent = villeSelectione
+    getDataCordonne(villeSelectione);
 }
 
-    searchForMeteo.addEventListener("click", changeMeteoData)
+function afficherMeteo() {
+    meteoTemperature.textContent = "---- " + meteo.current.temperature_2m + " °C";
+    precipitations.lastChild.textContent = " " + meteo.current.precipitation + " mm";
+    vitesseDuVent.lastChild.textContent = " " + meteo.current.wind_speed_10m + " km/h";
+    changerIconeMeteo(meteo.current.weather_code);
+}
 
 
 
-    getDataVille(); 
-    getDataPlants(); 
+
+function changerIconeMeteo(code) {
+
+    let icon = "not-available";
+
+    if (code === 0 || code === 1) {
+        icon = "clear-day";
+        conseille.textContent = "Arrosez vos plantes tôt le matin ou en fin de journée pour limiter l'évaporation."
+    }
+
+    else if (code === 2 || code === 3) {
+        icon = "partly-cloudy-day";
+        conseille.textContent = "Vérifiez l'humidité du sol avant d'arroser vos plantes."
+    }
+
+    else if (code >= 51 && code <= 67 || code >= 80 && code <= 82) {
+        icon = "rain";
+        conseille.textContent = "Réduisez l'arrosage et vérifiez que l'eau s'évacue correctement."
+    }
+
+
+    meteoIcon.src = `https://cdn.meteocons.com/3.0.0-next.10/svg/fill/${icon}.svg`;
+}
+searchForMeteo.addEventListener("click", changeMeteoData)
+
+
+
+getDataVille();
+getDataPlants(); 

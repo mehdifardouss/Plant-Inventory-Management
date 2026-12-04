@@ -45,3 +45,5 @@ const VilleSelectione = document.getElementById("ville-choix")
 const meteoTemperature = document.querySelector(".meteo-temperature");
 const vitesseDuVent = document.querySelector(".vitesse-du-vent");
 const precipitations = document.querySelector(".precipitations");
+const meteoIcon = document.querySelector(".meteo-icon");
+const conseille = document.querySelector(".conseille")
