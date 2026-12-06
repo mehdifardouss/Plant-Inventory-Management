@@ -1,6 +1,3 @@
-
-
-
 let allplantes = returneData();
 let filteredplants = [];
 let ville = [];
@@ -9,19 +6,20 @@ let villeCordonne = []
 let plantToEdit = null;
 
 
-
-
-
-
 //---localstorage
 //-------voiredossier js/localstorage.js
+
+
 
 //-------------------dom
 //------voiredossier js/ DOMException.js
 
 
+
 //-------------------fetchdataplant
 //-voiredossier js /fetch.js
+
+
 
 //-------------dashbordstate
 
@@ -32,12 +30,10 @@ function updateDashboard(array) {
     const totalReferences = plants.length;
 
     const totalstock = plants.reduce((total, plant) => {
-        return total + plant.quantity;
-    }, 0);
+        return total + plant.quantity; }, 0);
 
     const totalValue = plants.reduce((total, plant) => {
-        return total + (plant.quantity * plant.price);
-    }, 0);
+        return total + (plant.quantity * plant.price);}, 0);
 
     allPlant.textContent = totalReferences;
     allPlantQuantity.textContent = totalstock;
@@ -60,27 +56,19 @@ function creatPlantCarte(plant) {
 
     const name = document.createElement("h3");
     name.textContent = `${plant.name}`;
-
     const scientificName = document.createElement("p");
     scientificName.textContent = `Nom sientifique : ${plant.scientificName}`;
-
     const category = document.createElement("p");
     category.textContent = `Catégorie : ${plant.category}`;
-
     const exposition = document.createElement("p");
     exposition.textContent = `Exposition : ${plant.exposition}`;
-
     const Arrosage = document.createElement("p");
     Arrosage.textContent = `Arrosage : ${plant.watering}`;
-
     const quantity = document.createElement("p");
     quantity.textContent = `Quantité : ${plant.quantity}`;
-
     const price = document.createElement("p");
     price.textContent = `Prix : ${plant.price} DH`;
-
     const stock = document.createElement("span");
-
     if (plant.quantity <= 5) {
         stock.textContent = "Stock faible";
         stock.className = "critical";
@@ -107,7 +95,6 @@ function creatPlantCarte(plant) {
     btnModif.dataset.id = `${plant.id}`;
 
     div3.append(btnDelet, btnModif);
-
     div1.append(img, div2, div3);
 
     return div1;
@@ -225,15 +212,15 @@ plantContainer.addEventListener("click", (event) => {
     }
 });
 
-plantForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+// plantForm.addEventListener("submit", (event) => {
+//     event.preventDefault();
 
-    if (plantToEdit !== null) {
-        updatePlant();
-    } else {
-        addPlant();
-    }
-});
+//     if (plantToEdit !== null) {
+//         updatePlant();
+//     } else {
+//         addPlant();
+//     }
+// });
 
 //---------------------------------------------------------------Deletcard
 
@@ -374,7 +361,61 @@ function changerIconeMeteo(code) {
 }
 searchForMeteo.addEventListener("click", changeMeteoData)
 
+//-------------------------formvalidation 
+
+const nameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
+const scientificRegex = /^[A-Za-z\s-]{3,50}$/;
+const quantityRegex = /^[1-9]\d*$/;
+const priceRegex = /^(?!0$)\d+([,.]\d+)?$/;
+const imageRegex = /^https?:\/\/.+/;
+
+function validateInput(input, regex, errorElement, message) {
+    const value = input.value.trim();
+
+    if (!regex.test(value)) {
+        errorElement.textContent = message;
+        return false;
+    }
+
+    errorElement.textContent = "";
+    return true;
+}
 
 
+function validateSelect(input, errorElement, message) {
+
+    if (input.value === "") {
+        errorElement.textContent = message;
+        return false;
+    }
+
+    errorElement.textContent = "";
+    return true;
+}
+
+plantForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const nameValid = validateInput(plantName, nameRegex, nomError, "Nom invalide");
+    const scientificValid = validateInput(plantScientific, scientificRegex, nomSpecError, "Nom scientifique invalide");
+
+    const categoryValid = validateSelect(plantCategory, categorieError, "Choisissez une catégorie");
+    const exposureValid = validateSelect(plantExposure, expositionError, "Choisissez une exposition");
+    const wateringValid = validateSelect(plantWatering, arrosageError, "Choisissez un arrosage");
+
+    const quantityValid = validateInput(plantQuantity, quantityRegex, quantiteError, "Quantité invalide");
+    const priceValid = validateInput(plantPrice, priceRegex, prixError, "Prix invalide");
+    const imageValid = validateInput(plantImage, imageRegex, imgError, "Image invalide");
+
+    if (!nameValid || !scientificValid || !categoryValid || !exposureValid || !wateringValid || !quantityValid || !priceValid || !imageValid) {
+        return;
+    }
+
+    if (plantToEdit !== null) {
+        updatePlant();
+    } else {
+        addPlant();
+    }
+});
 getDataVille();
 getDataPlants(); 
